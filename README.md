@@ -1,112 +1,127 @@
-# AutomationExercise — Playwright Test Suite
+# 🚀 Hybrid Automation Framework (Playwright + API + DB + Allure)
 
-Full test coverage for [automationexercise.com](https://automationexercise.com) with **UI**, **API**, and **DB** layers using the Page Object Model pattern.
+## 📌 Overview
+
+This project is a **Hybrid Test Automation Framework** built using modern tools to validate:
+
+* UI (Browser Automation)
+* API (Backend Validation)
+* Database (Data Integrity)
 
 ---
 
-## Project Structure
+## 🧰 Tech Stack
+
+* TypeScript
+* Playwright
+* Axios
+* Node.js
+* Allure Reports
+
+---
+
+## 📁 Project Structure
 
 ```
 automationexercise/
 ├── src/
-│   ├── pages/               # POM — one class per page
-│   │   ├── BasePage.ts
-│   │   ├── LoginPage.ts
-│   │   ├── SignupPage.ts
-│   │   ├── ProductPage.ts
-│   │   └── CartPage.ts
-│   │
-│   ├── helpers/             # Reusable service classes
-│   │   ├── ApiHelper.ts     # All API calls (auth, users, products, brands)
-│   │   └── DbHelper.ts      # Simulated DB queries
-│   │
-│   ├── utils/               # Utilities
-│   │   ├── testData.ts      # Faker-based data generators
-│   │   ├── ollamaHelper.ts  # Ollama AI test case generation
-│   │   └── testGenerator.ts # Writes generated tests to disk
-│   │
-│   ├── types/
-│   │   └── index.ts         # Shared TypeScript interfaces
-│   │
+│   ├── pages/               # Page Object Model (POM)
+│   ├── helpers/             # API & DB helpers
+│   ├── utils/               # Test data & AI utilities
+│   ├── types/               # Shared interfaces
 │   └── tests/
-│       ├── ui/              # Browser-driven tests (Chromium)
-│       │   ├── login.spec.ts
-│       │   ├── signup.spec.ts
-│       │   ├── productCart.spec.ts
-│       │   ├── aiGenerated.spec.ts
-│       │   └── aiTestCases.spec.ts
-│       │
-│       ├── api/             # API tests (no browser)
-│       │   ├── login.spec.ts
-│       │   ├── products.spec.ts
-│       │   └── users.spec.ts
-│       │
-│       └── db/              # DB layer tests (no browser)
-│           └── users.spec.ts
-│
-├── .env                     # Environment variables (gitignored)
-├── playwright.config.ts
-└── package.json
+│       ├── ui/              # UI tests
+│       ├── api/             # API tests
+│       └── db/              # DB tests
 ```
 
 ---
 
-## Setup
+## ⚙️ Setup
 
 ```bash
 npm install
 npx playwright install chromium
 ```
 
-Create a `.env` file in the root:
+---
 
-```env
+## 🔐 Environment Variables
+
+Create `.env` file:
+
+```
 BASE_URL=https://automationexercise.com
 LOGIN_EMAIL=your@email.com
-LOGIN_PASSWORD=YourPassword
+LOGIN_PASSWORD=yourpassword
+DATABASE_URL=your_database_connection
 ```
 
 ---
 
-## Running Tests
+## ▶️ Run Tests
 
-| Command | What it runs |
-|---|---|
-| `npm test` | All tests (UI + API + DB) |
-| `npm run test:ui` | UI tests only |
-| `npm run test:api` | API tests only |
-| `npm run test:db` | DB tests only |
-| `npm run allure` | Run all + open Allure report |
+```bash
+npx playwright test
+```
 
----
+Run specific tests:
 
-## Layers Explained
-
-### UI (`src/tests/ui/`)
-Browser-driven tests using Playwright + POM. Each page class encapsulates all locators and actions — tests stay clean and readable.
-
-### API (`src/tests/api/`)
-Direct HTTP tests using Playwright's `APIRequestContext`. Covers auth, product listing/search, brand listing, and full user CRUD.
-
-### DB (`src/tests/db/`)
-Unit-style tests against the `DbHelper` class. In a real project, replace the in-memory array in `DbHelper.ts` with a real DB client (e.g. `pg`, `mysql2`, `sqlite3`).
-
-### AI Test Generation (`src/tests/ui/aiTestCases.spec.ts`)
-Calls a local Ollama instance to generate test cases, parses the JSON response, maps placeholders to real credentials, derives assertions from the expected result, and writes a `aiGenerated.spec.ts` file to disk.
+```bash
+npx playwright test src/tests/ui
+npx playwright test src/tests/api
+```
 
 ---
 
-## Replacing the DB with a Real Database
+## 📊 Allure Reporting
 
-Open `src/helpers/DbHelper.ts` and swap the `usersTable` array for real queries:
+```bash
+npm run allure:generate
+npm run allure:open
+```
+
+---
+
+## 🔥 Features
+
+* Page Object Model (POM)
+* UI + API + DB validation
+* Environment-based configuration
+* Dynamic test data generation (Faker)
+* AI-based test generation (Ollama)
+* Allure reporting (screenshots, logs)
+
+---
+
+## 🧪 Example DB Query
 
 ```ts
-// Example with pg (PostgreSQL)
 import { Pool } from 'pg';
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
-async getUserByEmail(email: string) {
-  const res = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+
+async function getUserByEmail(email: string) {
+  const res = await pool.query(
+    'SELECT * FROM users WHERE email = $1',
+    [email]
+  );
   return res.rows[0];
 }
 ```
+
+---
+
+## 🚀 Future Enhancements
+
+* CI/CD integration (GitHub Actions)
+* Parallel execution optimization
+* Test data management layer
+
+---
+
+## 👨‍💻 Author
+
+Naresh
