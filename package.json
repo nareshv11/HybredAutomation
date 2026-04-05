@@ -1,0 +1,27 @@
+{
+  "name": "automationexercise",
+  "version": "1.0.0",
+  "description": "Playwright test suite for automationexercise.com — UI, API, DB",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --project=ui",
+    "test:api": "npx playwright test --project=api",
+    "test:db": "npx playwright test --project=db",
+    "allure": "npx playwright test && npx allure-commandline generate allure-results --clean -o allure-report && npx allure-commandline open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.5.2",
+    "allure-commandline": "^2.38.1",
+    "allure-playwright": "^3.6.0"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.4.0",
+    "dotenv": "^17.3.1"
+  }
+}
